@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position Size Calculator | Futures Trading Revolution</title>
+<meta name="description" content="A free futures position size calculator. Enter your account size, risk per trade, market and stop size in ticks to see how many contracts fit.">
+<meta property="og:title" content="Position Size Calculator | Futures Trading Revolution">
+<meta property="og:description" content="Enter your account size, risk per trade, market and stop size in ticks to see how many contracts fit.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D6NDBBGGNC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D6NDBBGGNC');
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{ /* layout: inputs on the left, the answer on the right; one dark world, FTR colors */
+  --ground:#0B0F14; --panel:#111820; --hairline:#263140; --text:#F2F5F7; --muted:#8B98A5; --yellow:#FFF205; --red:#FF5C5C;
+  --display:'Montserrat',Arial,sans-serif; --mono:'Space Mono','Courier New',monospace; color-scheme:dark;
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{background:var(--ground);color:var(--text);font-family:var(--display);font-size:17px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 48px;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);margin:0}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<style>
+.top{border-bottom:1px solid var(--hairline)}
+.top div{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.01em}
+.brand span{min-width:26px;height:26px;padding:0 6px;background:var(--yellow);color:#000000;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a,.frow a{font-family:var(--mono);font-size:12px;color:var(--muted);text-decoration:none}
+.top nav a:hover,.frow a:hover,.top nav a:focus-visible,.frow a:focus-visible{color:var(--yellow)}
+</style>
+<div class="top"><div>
+<a class="brand" href="https://www.futurestradingrevolution.com"><span>FTR</span>FUTURES TRADING REVOLUTION</a>
+<nav aria-label="Site">
+<a href="https://www.futurestradingrevolution.com">Home</a>
+<a href="https://indicators.futurestradingrevolution.com">Indicators</a>
+<a href="https://coaching.futurestradingrevolution.com">Coaching</a>
+</nav>
+</div></div>
+<main>
+
+<style>
+header{display:flex;flex-direction:column;gap:8px}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+header p{margin:0;max-width:62ch}
+</style>
+<header>
+<p class="eyebrow">Free tool</p>
+<h1>How many contracts fit your stop?</h1>
+<p class="muted">Start with what you can risk on one trade. Then your stop size decides how many contracts fit inside it.</p>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--hairline);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.card h2{font-size:14px;font-family:var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:0;font-weight:400}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:15px}
+.field small{color:var(--muted);font-size:13px}
+.inwrap{display:flex;align-items:center;gap:10px;background:var(--ground);border:1px solid var(--hairline);border-radius:10px;padding:0 14px}
+.inwrap:focus-within{border-color:var(--yellow)}
+.inwrap span{font-family:var(--mono);color:var(--muted)}
+input,select{font-family:var(--mono);font-size:19px;color:var(--text);background:transparent;border:0;outline:0;padding:13px 0;width:100%;min-width:0}
+select{cursor:pointer} select option{background:var(--panel);color:var(--text)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+</style>
+<div class="grid">
+<form class="card" id="f" autocomplete="off">
+<h2>Your numbers</h2>
+<div class="row2">
+<div class="field"><label for="acct">Account size</label><div class="inwrap"><span>$</span><input id="acct" type="number" inputmode="decimal" min="0" step="100" value="10000"></div></div>
+<div class="field"><label for="riskpct">Risk per trade</label><div class="inwrap"><input id="riskpct" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="1"><span>%</span></div></div>
+</div>
+<div class="field"><label for="market">Market</label><div class="inwrap"><select id="market">
+<option value="1" data-n="Micro Gold (MGC)">Micro Gold (MGC), $1.00 a tick</option>
+<option value="10" data-n="Gold (GC)">Gold (GC), $10.00 a tick</option>
+<option value="1" data-n="Micro Crude Oil (MCL)">Micro Crude Oil (MCL), $1.00 a tick</option>
+<option value="10" data-n="Crude Oil (CL)">Crude Oil (CL), $10.00 a tick</option>
+<option value="1.25" data-n="Micro E-mini S&amp;P (MES)">Micro E-mini S&amp;P (MES), $1.25 a tick</option>
+<option value="12.5" data-n="E-mini S&amp;P (ES)">E-mini S&amp;P (ES), $12.50 a tick</option>
+<option value="0.5" data-n="Micro E-mini Nasdaq (MNQ)">Micro E-mini Nasdaq (MNQ), $0.50 a tick</option>
+<option value="5" data-n="E-mini Nasdaq (NQ)">E-mini Nasdaq (NQ), $5.00 a tick</option>
+<option value="custom" data-n="Other market">Other market, enter the tick value</option>
+</select></div></div>
+<div class="row2">
+<div class="field"><label for="tickval">Tick value</label><div class="inwrap"><span>$</span><input id="tickval" type="number" inputmode="decimal" min="0" step="0.01" value="1"></div><small>Set by the market above. Edit it for any other contract.</small></div>
+<div class="field"><label for="stop">Stop size</label><div class="inwrap"><input id="stop" type="number" inputmode="decimal" min="0" step="1" value="33"><span>ticks</span></div><small>Entry to stop, in ticks.</small></div>
+</div>
+</form>
+
+<style>
+.answer{border-color:var(--yellow)}
+.bignum{font-size:clamp(64px,13vw,112px);font-weight:800;line-height:1;color:var(--yellow);font-variant-numeric:tabular-nums;margin:0}
+.bignum.none{color:var(--red)}
+.biglabel{font-weight:700;font-size:20px;margin:0}
+.steps{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--hairline)}
+.steps li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--hairline)}
+.steps b{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+#msg{margin:0;min-height:1.45em}
+</style>
+<section class="card answer" aria-live="polite">
+<h2>The answer</h2>
+<p class="bignum" id="contracts"></p>
+<p class="biglabel" id="clabel"></p>
+<ul class="steps">
+<li><span>The most one trade can lose</span><b id="budget"></b></li>
+<li><span>Risk on one contract</span><b id="percon"></b></li>
+<li><span>Risk at this size</span><b id="actual"></b></li>
+<li><span>Stops your account holds</span><b id="stops"></b></li>
+</ul>
+<p class="muted" id="msg"></p>
+</section>
+</div>
+
+<style>
+.alt h2{margin-bottom:2px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--hairline)}
+th{font-family:var(--mono);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:400}
+td{font-family:var(--mono)} tr.on td{color:var(--yellow);font-weight:700} td.no{color:var(--muted)}
+footer{font-size:13px;color:var(--muted);max-width:75ch}
+</style>
+<section class="card alt">
+<h2>Other stops in the same risk</h2>
+<p class="muted" style="margin:0">A smaller stop leaves room for more contracts. A wider stop leaves room for fewer. Any row that fits is allowed.</p>
+<div class="tw"><table>
+<thead><tr><th>Stop size</th><th>Contracts</th><th>Total risk</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+
+<style>
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:760px){.next{grid-template-columns:minmax(0,1fr)}}
+.next a{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--hairline);border-radius:16px;padding:22px 24px;color:var(--text);text-decoration:none}
+.next a:hover,.next a:focus-visible{border-color:var(--yellow)}
+.next b{font-size:19px;font-weight:800}
+.next span{color:var(--muted);font-size:15px}
+.next i{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--yellow)}
+</style>
+<section class="next" aria-label="Next steps">
+<a href="https://indicators.futurestradingrevolution.com"><b>Measure the stop on your chart</b><span>The FTR indicators for NinjaTrader draw the stop and targets before you place the trade.</span><i>See the indicators &rarr;</i></a>
+<a href="https://coaching.futurestradingrevolution.com"><b>Build your Trade Plan with me</b><span>One-on-one coaching on risk, rules and following your plan.</span><i>Apply to work with me &rarr;</i></a>
+</section>
+
+<style>
+footer{border-top:1px solid var(--hairline);padding-top:24px;display:flex;flex-direction:column;gap:14px}
+.frow{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+footer p{margin:0;font-size:12px;line-height:1.6;color:var(--muted);max-width:900px}
+footer p strong{color:var(--text)}
+</style>
+<footer>
+<div class="frow">
+<a href="https://www.futurestradingrevolution.com">Home</a>
+<a href="https://indicators.futurestradingrevolution.com">Indicators</a>
+<a href="https://coaching.futurestradingrevolution.com">Coaching</a>
+<a href="mailto:support@futurestradingrevolution.com">support@futurestradingrevolution.com</a>
+<a href="https://www.futurestradingrevolution.com/disclaimer">Disclosures</a>
+</div>
+<p>This calculator is an educational utility. It does arithmetic on the numbers you enter. It does not generate trade signals, predict price movement, or constitute trading advice. Tick values shown are the standard ones for each contract. Confirm them with your broker before you trade. Fees and commissions are not included.</p>
+<p><strong>Risk Disclosure:</strong> Futures and forex trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing ones' financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results.</p>
+<p>NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC. No NinjaTrader company has any affiliation with the owner, developer, or provider of the products or services described herein, or any interest, ownership or otherwise, in any such product or service, or endorses, recommends or approves any such product or service.</p>
+</footer>
+</main>
+
+<script>
+const $=i=>document.getElementById(i);
+const usd=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+function calc(){
+  const acct=+$('acct').value||0, pct=+$('riskpct').value||0, tv=+$('tickval').value||0, stop=+$('stop').value||0;
+  const budget=acct*pct/100, per=tv*stop, n=per>0?Math.floor(budget/per+1e-9):0, actual=n*per;
+  const ok=acct>0&&pct>0&&tv>0&&stop>0;
+  $('budget').textContent=ok?usd(budget):'–';
+  $('percon').textContent=ok?usd(per):'–';
+  $('contracts').textContent=ok?n:'–';
+  $('contracts').classList.toggle('none',ok&&n===0);
+  $('clabel').textContent=!ok?'Fill in all four numbers.':n===1?'contract':'contracts';
+  $('actual').textContent=ok&&n?usd(actual)+' ('+(actual/acct*100).toFixed(2)+'%)':'–';
+  $('stops').textContent=ok&&n?Math.floor(acct/actual).toLocaleString('en-US'):'–';
+  $('msg').textContent=!ok?'':n===0?'This stop does not fit. One contract would risk '+usd(per)+', which is more than your '+usd(budget)+'. Use a smaller contract or a tighter stop.':'Always round down. '+n+(n===1?' contract risks ':' contracts risk ')+usd(actual)+' of your '+usd(budget)+'.';
+  const set=[...new Set([20,24,33,50,100,stop].filter(s=>s>0))].sort((a,b)=>a-b);
+  $('rows').innerHTML=ok?set.map(s=>{const c=Math.floor(budget/(tv*s)+1e-9);return '<tr'+(s===stop?' class="on"':'')+'><td>'+s+' ticks</td><td'+(c?'':' class="no"')+'>'+(c||'does not fit')+'</td><td'+(c?'':' class="no"')+'>'+(c?usd(c*tv*s):'–')+'</td></tr>'}).join(''):'';
+}
+$('market').addEventListener('change',e=>{const v=e.target.value;if(v!=='custom'){$('tickval').value=v}else{$('tickval').focus()}calc()});
+$('tickval').addEventListener('input',()=>{const m=$('market');if(m.value!=='custom'&&+m.value!==+$('tickval').value)m.value='custom'});
+$('f').addEventListener('input',calc);
+$('f').addEventListener('submit',e=>e.preventDefault());
+calc();
+</script>
+</body>
+</html>
